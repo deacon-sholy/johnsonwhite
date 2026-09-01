@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jw-cool-v1';
+const CACHE_NAME = 'jw-cool-v3';
 const STATIC_ASSETS = [
     '/',
     '/index.html',

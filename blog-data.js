@@ -6,6 +6,7 @@ const blogData = {
         readTime: '5 min read',
         icon: 'fas fa-newspaper',
         gradient: 'linear-gradient(135deg, #0096d2, #00aeee, #1e1e78)',
+        image: 'img/blog/blog-1.jpg',
         content: `
             <h3>Why AC Efficiency Matters in Nigeria</h3>
             <p>Nigeria's tropical climate means temperatures regularly exceed 35°C, making air conditioning not just a luxury but a necessity for many homes and businesses. However, with electricity costs rising and power supply unstable, finding ways to use your AC efficiently has never been more important.</p>
@@ -46,6 +47,7 @@ const blogData = {
         readTime: '4 min read',
         icon: 'fas fa-handshake',
         gradient: 'linear-gradient(135deg, #1e1e78, #3333a0, #00aeee)',
+        image: 'img/blog/blog-2.jpg',
         content: `
             <h3>Our Commitment to Excellence</h3>
             <p>At Johnson White Cool Services, customer satisfaction isn't just a slogan — it's the foundation of everything we do. Since our founding, we've been dedicated to providing air conditioning and ventilation services that exceed expectations.</p>
@@ -75,6 +77,7 @@ const blogData = {
         readTime: '6 min read',
         icon: 'fas fa-heartbeat',
         gradient: 'linear-gradient(135deg, #00aeee, #0096d2, #06b6d4)',
+        image: 'img/blog/blog-3.jpg',
         content: `
             <h3>More Than Just Cooling</h3>
             <p>While most people think of air conditioning simply as a way to cool down, the benefits of a well-installed AC system go far beyond temperature control. From improved health to increased productivity, home air conditioning offers numerous advantages.</p>

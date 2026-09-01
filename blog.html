@@ -259,7 +259,8 @@ document.addEventListener('DOMContentLoaded', () => {
             card.className = 'blog-page-card fade-in';
             card.dataset.id = id;
             card.innerHTML = `
-                <div class="blog-page-card-thumb" style="background: ${post.gradient}">
+                <div class="blog-page-card-thumb" data-img="${post.image}">
+                    <img class="blog-page-card-img" src="${post.image}" alt="${post.title}" loading="lazy">
                     <div class="blog-page-card-icon"><i class="${post.icon}"></i></div>
                     <span class="blog-page-card-date">${post.date}</span>
                 </div>
@@ -300,7 +301,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const post = blogData[id];
         if (!post) return;
 
-        document.getElementById('articleHero').style.background = post.gradient;
+        const hero = document.getElementById('articleHero');
+        hero.style.backgroundImage = "url('" + post.image + "')";
+        hero.style.backgroundSize = 'cover';
+        hero.style.backgroundPosition = 'center';
         document.getElementById('articleHeroIcon').innerHTML = '<i class="' + post.icon + '"></i>';
         document.getElementById('articleTag').textContent = post.tag;
         document.getElementById('articleTitle').textContent = post.title;

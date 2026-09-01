@@ -37,6 +37,24 @@ document.addEventListener('DOMContentLoaded', () => {
     // Fallback — hide after 4s no matter what
     setTimeout(hidePreloader, 4000);
 
+    // ===== RANDOM GALLERY PREVIEW IMAGES =====
+    const galleryTiles = document.querySelectorAll('.gallery-item');
+    if (galleryTiles.length) {
+        const galleryImages = [];
+        for (let n = 1; n <= 44; n++) {
+            galleryImages.push('img/gallery/project-' + String(n).padStart(2, '0') + '.jpeg');
+        }
+        const shuffled = galleryImages.slice().sort(() => Math.random() - 0.5);
+        galleryTiles.forEach((tile, i) => {
+            const img = tile.querySelector('img');
+            if (img) {
+                img.src = shuffled[i % shuffled.length];
+                img.alt = 'Johnson White AC project';
+                img.loading = 'lazy';
+            }
+        });
+    }
+
     // ===== CUSTOM CURSOR (desktop) =====
     const cursor = document.getElementById('cursor');
     const follower = document.getElementById('cursorFollower');
@@ -507,7 +525,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!blog) return;
 
         // Hero
-        modalHero.style.background = blog.gradient;
+        modalHero.style.backgroundImage = "url('" + blog.image + "')";
+        modalHero.style.backgroundSize = 'cover';
+        modalHero.style.backgroundPosition = 'center';
         modalHeroIcon.innerHTML = '<i class="' + blog.icon + '"></i>';
         modalDateOverlay.textContent = blog.date;
 

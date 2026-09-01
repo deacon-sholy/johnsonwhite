@@ -82,39 +82,15 @@
     box-shadow: var(--shadow-lg);
 }
 
-.gallery-page-placeholder {
+.gallery-page-item img {
     width: 100%;
     height: 100%;
-    background: var(--gradient-3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: rgba(255,255,255,0.15);
-    font-size: 3rem;
+    object-fit: cover;
+    display: block;
     transition: var(--transition);
 }
 
-.gallery-page-placeholder.ventilation-bg {
-    background: linear-gradient(135deg, #1e1e78, #3333a0, #00aeee);
-}
-
-.gallery-page-placeholder.repair-bg {
-    background: linear-gradient(135deg, #0f172a, #1e293b, #10b981);
-}
-
-.gallery-page-placeholder.commercial-bg {
-    background: linear-gradient(135deg, #1e1e78, #0f172a, #00aeee);
-}
-
-.gallery-page-placeholder.residential-bg {
-    background: linear-gradient(135deg, #0096d2, #00aeee, #06b6d4);
-}
-
-.gallery-page-placeholder.heating-bg {
-    background: linear-gradient(135deg, #f97316, #ef4444, #1e1e78);
-}
-
-.gallery-page-item:hover .gallery-page-placeholder {
+.gallery-page-item:hover img {
     transform: scale(1.08);
 }
 
@@ -293,9 +269,15 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    color: rgba(255,255,255,0.15);
-    font-size: 5rem;
+    overflow: hidden;
     flex-shrink: 0;
+}
+
+.lightbox-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 .lightbox-info {
@@ -366,7 +348,6 @@
 
     .lightbox-visual {
         height: 220px;
-        font-size: 3.5rem;
     }
 
     .lightbox-info {
