@@ -28,7 +28,7 @@ const blogData = {
             <p>A poorly maintained or inefficiently used AC unit can cost you significantly more in electricity bills. Studies show that a dirty filter alone can increase energy consumption by 5–15%. Over the course of a year, this adds up to thousands of naira wasted.</p>
 
             <h3>When to Call a Professional</h3>
-            <p>If you notice any of the following signs, it's time to call Johnson White Cool Services:</p>
+            <p>If you notice any of the following signs, it's time to call Johnson White Cool Services Ltd.:</p>
             <ul>
                 <li>Your AC takes longer than usual to cool the room</li>
                 <li>Unusual noises or strange smells from the unit</li>
@@ -37,7 +37,7 @@ const blogData = {
                 <li>The AC keeps turning on and off frequently</li>
             </ul>
 
-            <p>Our team of certified technicians can diagnose and fix any AC issue quickly and affordably. Contact us today at <strong><a href="tel:+2348053441145" style="color:var(--primary);">+234 805 344 1145</a></strong> to schedule a service appointment.</p>
+            <p>Our team of certified technicians can diagnose and fix any AC issue quickly and affordably. Contact us today at <strong><a href="tel:+2348069511623" style="color:var(--primary);">08069511623</a></strong> to schedule a service appointment.</p>
         `
     },
     2: {
@@ -50,7 +50,7 @@ const blogData = {
         image: 'img/blog/blog-2.jpg',
         content: `
             <h3>Our Commitment to Excellence</h3>
-            <p>At Johnson White Cool Services, customer satisfaction isn't just a slogan — it's the foundation of everything we do. Since our founding, we've been dedicated to providing air conditioning and ventilation services that exceed expectations.</p>
+            <p>At Johnson White Cool Services Ltd., customer satisfaction isn't just a slogan — it's the foundation of everything we do. Since our founding, we've been dedicated to providing air conditioning and ventilation services that exceed expectations.</p>
 
             <blockquote>We don't just fix AC units; we build lasting relationships with our clients based on trust, quality, and reliability.</blockquote>
 
@@ -64,10 +64,10 @@ const blogData = {
             </ul>
 
             <h3>Our Track Record</h3>
-            <p>Over the years, we've served thousands of satisfied customers across Niger State and beyond. With over 5,223 positive reviews and a growing list of loyal clients, our reputation speaks for itself.</p>
+            <p>Over the years, we've served thousands of satisfied customers across Abuja and beyond. With over 5,223 positive reviews and a growing list of loyal clients, our reputation speaks for itself.</p>
 
             <h3>Looking Forward</h3>
-            <p>We continue to invest in training, equipment, and customer service infrastructure to ensure we remain the top choice for AC services in Nigeria. Thank you for trusting Johnson White Cool Services — we look forward to serving you.</p>
+            <p>We continue to invest in training, equipment, and customer service infrastructure to ensure we remain the top choice for AC services in Nigeria. Thank you for trusting Johnson White Cool Services Ltd. — we look forward to serving you.</p>
         `
     },
     3: {
@@ -101,7 +101,7 @@ const blogData = {
             <blockquote>Investing in a quality air conditioning system is an investment in your health, comfort, and quality of life.</blockquote>
 
             <h3>Choosing the Right System</h3>
-            <p>Not all AC systems are created equal. The right choice depends on your space, budget, and needs. At Johnson White Cool Services, we help you select the perfect system:</p>
+            <p>Not all AC systems are created equal. The right choice depends on your space, budget, and needs. At Johnson White Cool Services Ltd., we help you select the perfect system:</p>
             <ul>
                 <li><strong>Split systems</strong> — ideal for individual rooms and quiet operation</li>
                 <li><strong>Window units</strong> — budget-friendly option for smaller spaces</li>

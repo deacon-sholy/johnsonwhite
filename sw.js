@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jw-cool-v3';
+const CACHE_NAME = 'jw-cool-v11';
 const STATIC_ASSETS = [
     '/',
     '/index.html',
@@ -14,7 +14,17 @@ const STATIC_ASSETS = [
     '/img/favicon.ico',
     '/img/favicon-16x16.png',
     '/img/favicon-32x32.png',
-    '/img/apple-touch-icon.png'
+    '/img/apple-touch-icon.png',
+    '/img/preloader-logo.png',
+    '/img/gallery/project-05.jpeg',
+    '/img/gallery/project-09.jpeg',
+    '/img/gallery/project-18.jpeg',
+    '/img/gallery/project-24.jpeg',
+    '/img/gallery/project-06.jpeg',
+    '/img/gallery/project-34.jpeg',
+    '/img/partners/lg-logo.png',
+    '/img/partners/hisense-logo.svg',
+    '/img/partners/maxi-logo.png'
 ];
 
 const EXTERNAL_ASSETS = [
@@ -44,7 +54,7 @@ self.addEventListener('activate', (event) => {
     self.clients.claim();
 });
 
-// Fetch - cache-first for static, network-first for dynamic
+// Keep pages and code current; use the cache for offline fallback.
 self.addEventListener('fetch', (event) => {
     const { request } = event;
     const url = new URL(request.url);
@@ -59,8 +69,31 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // Cache-first for same-origin static assets
+    // HTML, CSS and JavaScript are network-first so edits cannot be masked by an old cache.
     if (url.origin === location.origin) {
+        const freshContent = request.mode === 'navigate' || /\.(html|css|js|webmanifest)$/i.test(url.pathname);
+
+        if (freshContent) {
+            event.respondWith((async () => {
+                const cache = await caches.open(CACHE_NAME);
+                try {
+                    const response = await fetch(request);
+                    if (response.ok) await cache.put(request, response.clone());
+                    return response;
+                } catch (error) {
+                    const cached = await cache.match(request);
+                    if (cached) return cached;
+                    if (request.mode === 'navigate') {
+                        const homePage = await cache.match('/index.html');
+                        if (homePage) return homePage;
+                    }
+                    return Response.error();
+                }
+            })());
+            return;
+        }
+
+    // Cache-first for images and other static files.
         event.respondWith(
             caches.match(request).then((cached) => {
                 if (cached) return cached;

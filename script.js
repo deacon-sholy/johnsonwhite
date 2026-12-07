@@ -2,7 +2,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ===== PRELOADER =====
     const preloader = document.getElementById('preloader');
-    const preloaderBar = document.getElementById('preloaderBar');
     let preloaderDone = false;
 
     function hidePreloader() {
@@ -15,45 +14,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // Lock scroll while preloader is visible
     document.body.style.overflow = 'hidden';
 
-    // Animate progress bar
-    let progress = 0;
-    const barInterval = setInterval(() => {
-        progress += Math.random() * 15 + 5;
-        if (progress >= 100) {
-            progress = 100;
-            clearInterval(barInterval);
-        }
-        if (preloaderBar) preloaderBar.style.width = progress + '%';
-    }, 200);
-
-    // Hide when page fully loads
+    // Hide the white logo screen once the page has loaded.
     window.addEventListener('load', () => {
-        progress = 100;
-        if (preloaderBar) preloaderBar.style.width = '100%';
-        clearInterval(barInterval);
         setTimeout(hidePreloader, 600);
     });
 
     // Fallback — hide after 4s no matter what
     setTimeout(hidePreloader, 4000);
-
-    // ===== RANDOM GALLERY PREVIEW IMAGES =====
-    const galleryTiles = document.querySelectorAll('.gallery-item');
-    if (galleryTiles.length) {
-        const galleryImages = [];
-        for (let n = 1; n <= 44; n++) {
-            galleryImages.push('img/gallery/project-' + String(n).padStart(2, '0') + '.jpeg');
-        }
-        const shuffled = galleryImages.slice().sort(() => Math.random() - 0.5);
-        galleryTiles.forEach((tile, i) => {
-            const img = tile.querySelector('img');
-            if (img) {
-                img.src = shuffled[i % shuffled.length];
-                img.alt = 'Johnson White AC project';
-                img.loading = 'lazy';
-            }
-        });
-    }
 
     // ===== CUSTOM CURSOR (desktop) =====
     const cursor = document.getElementById('cursor');
@@ -166,33 +133,39 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    const statsObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !countersAnimated) {
-                countersAnimated = true;
-                animateCounters();
-            }
-        });
-    }, { threshold: 0.5 });
-
     const statsBar = document.querySelector('.about-stats-bar');
-    if (statsBar) statsObserver.observe(statsBar);
+    if (statsBar && 'IntersectionObserver' in window) {
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !countersAnimated) {
+                    countersAnimated = true;
+                    animateCounters();
+                }
+            });
+        }, { threshold: 0.5 });
+        statsObserver.observe(statsBar);
+    }
 
     // ===== FADE-IN ANIMATIONS =====
     const fadeElements = document.querySelectorAll(
-        '.service-card, .step-card, .blog-card, .cert-card, .contact-card, .about-feature, .stat-item, .testimonial-card'
+        '.section-header, .about-visual, .about-text, .service-card, .step-card, .blog-card, .cert-card, .contact-card, .about-feature, .stat-item, .testimonial-card, .gallery-item'
     );
     fadeElements.forEach(el => el.classList.add('fade-in'));
 
-    const fadeObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    if ('IntersectionObserver' in window) {
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    fadeObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
-    fadeElements.forEach(el => fadeObserver.observe(el));
+        fadeElements.forEach(el => fadeObserver.observe(el));
+    } else {
+        fadeElements.forEach(el => el.classList.add('visible'));
+    }
 
     // ===== HERO SLIDER =====
     const slides = document.querySelectorAll('.hero-slide');
@@ -203,6 +176,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentSlide = 0;
     let slideInterval;
     const slideDuration = 6000;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     function goToSlide(index) {
         slides[currentSlide].classList.remove('active');
@@ -231,9 +205,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function startAutoPlay() {
         clearInterval(slideInterval);
+        if (reduceMotion || document.hidden) return;
         slideInterval = setInterval(nextSlide, slideDuration);
         resetProgress();
     }
+
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) clearInterval(slideInterval);
+        else startAutoPlay();
+    });
 
     if (dots.length) {
         dots.forEach(dot => {
@@ -271,7 +251,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // ===== HERO CANVAS (animated particles) =====
     const canvas = document.getElementById('heroCanvas');
-    if (canvas) {
+    if (canvas && !reduceMotion) {
         const ctx = canvas.getContext('2d');
         let particles = [];
         let w, h;
@@ -520,9 +500,35 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalHeroIcon = document.getElementById('blogModalHeroIcon');
     const modalDateOverlay = document.getElementById('blogModalDateOverlay');
 
+    function updateBlogShareLinks(container, title, articleUrl) {
+        if (!container) return;
+        const encodedUrl = encodeURIComponent(articleUrl);
+        const encodedTitle = encodeURIComponent(title);
+        container.querySelectorAll('.share-btn').forEach(button => {
+            const label = button.getAttribute('aria-label') || '';
+            if (label.includes('Facebook')) {
+                button.href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+            } else if (label.includes('Twitter')) {
+                button.href = `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`;
+            } else if (label.includes('WhatsApp')) {
+                button.href = `https://wa.me/?text=${encodeURIComponent(title + ' ' + articleUrl)}`;
+            } else if (label.includes('Email')) {
+                button.href = `mailto:?subject=${encodedTitle}&body=${encodeURIComponent(title + '\n' + articleUrl)}`;
+                button.removeAttribute('target');
+                return;
+            }
+            button.target = '_blank';
+            button.rel = 'noopener noreferrer';
+        });
+    }
+
     function openBlogModal(id) {
         const blog = blogData[id];
         if (!blog) return;
+
+        const articleUrl = new URL(window.location.href);
+        articleUrl.searchParams.set('blog', id);
+        updateBlogShareLinks(modal.querySelector('.blog-modal-share'), blog.title, articleUrl.toString());
 
         // Hero
         modalHero.style.backgroundImage = "url('" + blog.image + "')";
@@ -548,6 +554,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function closeBlogModal() {
         modal.classList.remove('active');
+        const currentUrl = new URL(window.location.href);
+        if (currentUrl.searchParams.has('blog')) {
+            currentUrl.searchParams.delete('blog');
+            window.history.replaceState({}, '', currentUrl);
+        }
         document.body.style.overflow = '';
     }
 
@@ -563,6 +574,9 @@ document.addEventListener('DOMContentLoaded', () => {
             openBlogModal(id);
         });
     });
+
+    const sharedBlogId = new URLSearchParams(window.location.search).get('blog');
+    if (sharedBlogId) openBlogModal(sharedBlogId);
 
     // Close modal
     modalClose.addEventListener('click', closeBlogModal);
@@ -580,7 +594,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ===== SERVICE WORKER REGISTRATION =====
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-            navigator.serviceWorker.register('/sw.js').catch(() => {});
+            navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).catch(() => {});
         });
     }
 

@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <meta name="description" content="Read the latest articles, tips, and news from Johnson White Cool Services about air conditioning and ventilation in Nigeria.">
+    <meta name="description" content="Read the latest articles, tips, and news from Johnson White Cool Services Ltd. about air conditioning and ventilation in Nigeria.">
     <meta name="theme-color" content="#00aeee">
     <meta name="robots" content="index, follow">
-    <title>Blog | Johnson White Cool Services</title>
+    <title>Blog | Johnson White Cool Services Ltd.</title>
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Blog | Johnson White Cool Services">
-    <meta property="og:description" content="Latest articles, AC tips, and company news from Johnson White Cool Services.">
+    <meta property="og:title" content="Blog | Johnson White Cool Services Ltd.">
+    <meta property="og:description" content="Latest articles, AC tips, and company news from Johnson White Cool Services Ltd..">
     <meta property="og:image" content="img/johnsonwhitelogo.webp">
 
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
@@ -35,10 +35,10 @@
         <div class="top-bar-left">
             <span><i class="fas fa-clock"></i> Mon - Fri 8:00 - 6:30</span>
             <span class="divider">|</span>
-            <span><i class="fas fa-map-marker-alt"></i> No. 2 Barka Street, Kwamba, Suleja, Niger State</span>
+            <span><i class="fas fa-map-marker-alt"></i> Abuja, Nigeria</span>
         </div>
         <div class="top-bar-right">
-            <span><i class="fas fa-phone"></i> <a href="tel:+2348053441145">+234 805 344 1145</a></span>
+            <span><i class="fas fa-phone"></i> <a href="tel:+2348069511623">08069511623</a></span>
             <span class="divider">|</span>
             <span><i class="fas fa-envelope"></i> <a href="mailto:jwhite0556@gmail.com">jwhite0556@gmail.com</a></span>
         </div>
@@ -49,7 +49,7 @@
 <header class="header" id="header">
     <div class="container header-inner">
         <a href="index.html" class="logo">
-            <img src="img/johnsonwhitelogo.webp" alt="Johnson White Cool Services" class="logo-img">
+            <img src="img/johnsonwhitelogo.webp" alt="Johnson White Cool Services Ltd." class="logo-img">
         </a>
         <nav class="nav" id="nav">
             <a href="index.html" class="nav-link">Home</a>
@@ -137,7 +137,7 @@
         </div>
         <a href="index.html#contact" class="btn btn-glow btn-cta">
             <i class="fas fa-phone"></i>
-            <span>+234 805 344 1145</span>
+            <span>08069511623</span>
         </a>
     </div>
 </section>
@@ -153,7 +153,7 @@
         <div class="footer-grid">
             <div class="footer-col footer-about">
                 <a href="index.html" class="footer-logo">
-                    <img src="img/johnsonwhitelogo.webp" alt="Johnson White Cool Services" class="logo-img footer-logo-img">
+                    <img src="img/johnsonwhitelogo.webp" alt="Johnson White Cool Services Ltd." class="logo-img footer-logo-img">
                 </a>
                 <p>Trusted air conditioning and ventilation solutions for residential, commercial, and industrial clients in Nigeria since 2010.</p>
                 <div class="social-links">
@@ -188,22 +188,22 @@
             <div class="footer-col">
                 <h4>Contact Info</h4>
                 <ul class="footer-contact-list">
-                    <li><i class="fas fa-map-marker-alt"></i><span>No. 2 Barka Street, Kwamba, Suleja, Niger State</span></li>
-                    <li><i class="fas fa-phone"></i><span><a href="tel:+2348053441145">+234 805 344 1145</a></span></li>
+                    <li><i class="fas fa-map-marker-alt"></i><span>Abuja, Nigeria</span></li>
+                    <li><i class="fas fa-phone"></i><span><a href="tel:+2348069511623">08069511623</a></span></li>
                     <li><i class="fas fa-envelope"></i><span><a href="mailto:jwhite0556@gmail.com">jwhite0556@gmail.com</a></span></li>
                 </ul>
             </div>
         </div>
         <div class="footer-bottom">
             <div class="footer-bottom-inner">
-                <p>&copy; 2026 Johnson White Cool Services. All Rights Reserved. | <a href="privacy.html">Privacy Policy</a></p>
+                <p>&copy; 2026 Johnson White Cool Services Ltd.. All Rights Reserved. | <a href="privacy.html">Privacy Policy</a></p>
             </div>
         </div>
     </div>
 </footer>
 
 <!-- WhatsApp Button -->
-<a href="https://wa.me/2348053441145" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+<a href="https://wa.me/2348069511623" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
     <div class="whatsapp-pulse"></div>
     <i class="fab fa-whatsapp"></i>
 </a>
@@ -296,10 +296,38 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    function updateArticleShareLinks(title, articleUrl) {
+        const container = document.querySelector('.blog-article-share');
+        if (!container) return;
+        const encodedUrl = encodeURIComponent(articleUrl);
+        const encodedTitle = encodeURIComponent(title);
+        container.querySelectorAll('.share-btn').forEach(button => {
+            const label = button.getAttribute('aria-label') || '';
+            if (label.includes('Facebook')) {
+                button.href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+            } else if (label.includes('Twitter')) {
+                button.href = `https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`;
+            } else if (label.includes('WhatsApp')) {
+                button.href = `https://wa.me/?text=${encodeURIComponent(title + ' ' + articleUrl)}`;
+            } else if (label.includes('Email')) {
+                button.href = `mailto:?subject=${encodedTitle}&body=${encodeURIComponent(title + '\n' + articleUrl)}`;
+                button.removeAttribute('target');
+                return;
+            }
+            button.target = '_blank';
+            button.rel = 'noopener noreferrer';
+        });
+    }
+
     // Open article
     function openArticle(id) {
         const post = blogData[id];
         if (!post) return;
+
+        const articleUrl = new URL(window.location.href);
+        articleUrl.searchParams.set('post', id);
+        window.history.replaceState({}, '', articleUrl);
+        updateArticleShareLinks(post.title, articleUrl.toString());
 
         const hero = document.getElementById('articleHero');
         hero.style.backgroundImage = "url('" + post.image + "')";
@@ -323,8 +351,14 @@ document.addEventListener('DOMContentLoaded', () => {
         blogArticle.style.display = 'none';
         blogGrid.style.display = '';
         document.querySelector('.blog-page-filters').style.display = '';
+        const currentUrl = new URL(window.location.href);
+        currentUrl.searchParams.delete('post');
+        window.history.replaceState({}, '', currentUrl);
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+
+    const sharedPostId = new URLSearchParams(window.location.search).get('post');
+    if (sharedPostId) openArticle(sharedPostId);
 });
 </script>
 </body>
