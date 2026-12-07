@@ -40,8 +40,11 @@
 }
 
 html {
+    font-size: 16px;
     scroll-behavior: smooth;
     font-size: clamp(14px, 1vw, 16px);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
@@ -60,10 +63,12 @@ ul { list-style: none; }
 .container {
     max-width: 1280px;
     margin: 0 auto;
+    padding: 0 20px;
     padding: 0 clamp(16px, 4vw, 40px);
 }
 
 .section {
+    padding: 60px 0;
     padding: clamp(60px, 8vw, 120px) 0;
 }
 
@@ -497,7 +502,8 @@ ul { list-style: none; }
     -webkit-backdrop-filter: blur(10px);
 }
 
-.hero-slider h1 {
+.hero-slider h1,
+.hero-slider h2 {
     font-family: var(--font-display);
     font-size: clamp(2.5rem, 6vw, 4.5rem);
     font-weight: 800;
@@ -1926,6 +1932,7 @@ ul { list-style: none; }
 .form-group textarea { resize: vertical; }
 
 .form-group select {
+    -webkit-appearance: none;
     appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2364748b' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
@@ -2734,7 +2741,8 @@ ul { list-style: none; }
         padding: 100px 0 60px;
     }
 
-    .hero-slider h1 {
+    .hero-slider h1,
+    .hero-slider h2 {
         font-size: clamp(2rem, 8vw, 3rem);
     }
 
@@ -2985,16 +2993,143 @@ ul { list-style: none; }
     .cert-grid,
     .contact-grid,
     .footer-grid,
-    .about-stats-bar {
+    .about-stats-bar,
+    .about-features,
+    .testimonials-grid,
+    .contact-info-side,
+    .form-row,
+    .contact-tabs,
+    .gallery-grid {
         display: flex;
         flex-wrap: wrap;
+        margin: -10px;
     }
 
     .service-card,
     .step-card,
     .blog-card,
-    .cert-card {
-        flex: 1 1 300px;
+    .cert-card,
+    .contact-card,
+    .testimonial-card,
+    .about-feature,
+    .stat-item,
+    .contact-info-card,
+    .contact-tab,
+    .form-group,
+    .gallery-item {
+        flex: 1 1 260px;
+        min-width: 0;
+        margin: 10px;
+    }
+
+    .gallery-item {
+        height: 280px;
+        aspect-ratio: auto;
+    }
+
+    .gallery-item.featured {
+        flex-grow: 2;
+    }
+
+    .about-visual,
+    .about-text {
+        flex: 1 1 320px;
+        margin: 10px;
+    }
+
+    .contact-grid > .contact-info-side,
+    .contact-grid > .contact-form-side {
+        flex: 1 1 320px;
+        margin: 10px;
+    }
+
+    .footer-col {
+        flex: 1 1 200px;
+        margin: 10px;
+    }
+
+    .map-container,
+    .map-container iframe,
+    .hero-slider,
+    .contact-form-side,
+    .contact-info-side {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    input,
+    select,
+    textarea,
+    button {
+        font-size: 16px;
+    }
+
+    .container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .contact-form-side,
+    .contact-info-side,
+    .map-container iframe {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .map-container iframe { height: 320px; }
+
+    .footer-contact-list a,
+    .contact-card a {
+        overflow-wrap: break-word;
+        word-break: break-word;
+    }
+
+    .hero-btns .btn,
+    .error-links > * {
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .about-grid,
+    .services-grid,
+    .steps-timeline,
+    .blog-grid,
+    .cert-grid,
+    .contact-grid,
+    .footer-grid,
+    .testimonials-grid,
+    .gallery-grid {
+        min-width: 0;
+    }
+
+    .contact-form-side,
+    .contact-info-side,
+    .contact-form,
+    .form-group,
+    .form-group input,
+    .form-group select,
+    .form-group textarea,
+    .newsletter-form input,
+    .newsletter-form button {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .map-container iframe { height: 280px; }
+
+    .footer-bottom-inner p { overflow-wrap: break-word; }
+
+    .hero-btns .btn,
+    .newsletter-form button {
+        width: 100%;
+        justify-content: center;
     }
 }
 

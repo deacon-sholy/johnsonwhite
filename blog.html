@@ -6,12 +6,21 @@
     <meta name="description" content="Read the latest articles, tips, and news from Johnson White Cool Services Ltd. about air conditioning and ventilation in Nigeria.">
     <meta name="theme-color" content="#00aeee">
     <meta name="robots" content="index, follow">
-    <title>Blog | Johnson White Cool Services Ltd.</title>
+    <title>AC Tips &amp; Company News | Johnson White Cool Services</title>
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Blog | Johnson White Cool Services Ltd.">
-    <meta property="og:description" content="Latest articles, AC tips, and company news from Johnson White Cool Services Ltd..">
-    <meta property="og:image" content="img/johnsonwhitelogo.webp">
+    <meta property="og:url" content="https://www.johnsonwhite.com.ng/blog.html">
+    <meta property="og:title" content="AC Tips &amp; Company News | Johnson White Cool Services">
+    <meta property="og:description" content="Practical air conditioning advice, energy-saving tips and company updates from Johnson White Cool Services in Abuja, Nigeria.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1700456755146-cc5d14755bc6?auto=format&amp;fit=crop&amp;w=1200&amp;q=85">
+    <meta property="og:image:alt" content="Air conditioner in a bright living room">
+    <meta property="og:site_name" content="Johnson White Cool Services Ltd.">
+    <meta property="og:locale" content="en_NG">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AC Tips &amp; Company News | Johnson White Cool Services">
+    <meta name="twitter:description" content="AC advice, energy-saving tips and company updates from Abuja, Nigeria.">
+    <meta name="twitter:image" content="https://images.unsplash.com/photo-1700456755146-cc5d14755bc6?auto=format&amp;fit=crop&amp;w=1200&amp;q=85">
+    <meta name="twitter:image:alt" content="Air conditioner in a bright living room">
 
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
@@ -102,11 +111,12 @@
                 <div class="blog-article-hero" id="articleHero">
                     <div class="blog-article-hero-overlay"></div>
                     <div class="blog-article-hero-icon" id="articleHeroIcon"></div>
+                    <a class="blog-article-photo-credit" id="articlePhotoCredit" target="_blank" rel="noopener noreferrer"></a>
                 </div>
                 <div class="blog-article-content">
                     <div class="blog-article-header">
                         <span class="blog-article-tag" id="articleTag"></span>
-                        <h2 id="articleTitle"></h2>
+                        <h1 id="articleTitle"></h1>
                         <div class="blog-article-meta">
                             <span id="articleDate"><i class="fas fa-calendar-alt"></i></span>
                             <span><i class="fas fa-user-circle"></i> Johnson White</span>
@@ -245,6 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const blogGrid = document.getElementById('blogGrid');
     const blogArticle = document.getElementById('blogArticle');
     const blogBack = document.getElementById('blogBack');
+    const blogHero = document.querySelector('.blog-hero');
     const tags = { 'News': 'news', 'Company': 'company', 'AC Tips': 'ac-tips' };
 
     // Render cards
@@ -255,12 +266,13 @@ document.addEventListener('DOMContentLoaded', () => {
             const slug = tags[post.tag] || '';
             if (filter !== 'all' && slug !== filter) return;
 
-            const card = document.createElement('div');
+            const card = document.createElement('a');
             card.className = 'blog-page-card fade-in';
             card.dataset.id = id;
+            card.href = 'blog.html?post=' + encodeURIComponent(id);
             card.innerHTML = `
                 <div class="blog-page-card-thumb" data-img="${post.image}">
-                    <img class="blog-page-card-img" src="${post.image}" alt="${post.title}" loading="lazy">
+                    <img class="blog-page-card-img" src="${post.image}" alt="${post.imageAlt || post.title}" loading="lazy">
                     <div class="blog-page-card-icon"><i class="${post.icon}"></i></div>
                     <span class="blog-page-card-date">${post.date}</span>
                 </div>
@@ -272,7 +284,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     <span class="blog-page-read-more">Read Article <i class="fas fa-arrow-right"></i></span>
                 </div>
             `;
-            card.addEventListener('click', () => openArticle(id));
+            card.addEventListener('click', event => {
+                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                openArticle(id);
+            });
             blogGrid.appendChild(card);
         });
 
@@ -320,6 +336,47 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Open article
+    function setMeta(selector, value) {
+        const meta = document.querySelector(selector);
+        if (meta) meta.setAttribute('content', value);
+    }
+
+    function setCanonical(url) {
+        let canonical = document.querySelector('link[rel="canonical"]');
+        if (!canonical) {
+            canonical = document.createElement('link');
+            canonical.rel = 'canonical';
+            document.head.appendChild(canonical);
+        }
+        canonical.href = url;
+    }
+
+    function setArticleSchema(post, articleUrl, description) {
+        let schema = document.getElementById('blogPostingSchema');
+        if (!schema) {
+            schema = document.createElement('script');
+            schema.id = 'blogPostingSchema';
+            schema.type = 'application/ld+json';
+            document.head.appendChild(schema);
+        }
+        schema.textContent = JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            headline: post.title,
+            description: description,
+            image: post.image,
+            datePublished: post.isoDate,
+            dateModified: post.isoDate,
+            mainEntityOfPage: articleUrl,
+            author: { '@type': 'Organization', name: 'Johnson White Cool Services Ltd.' },
+            publisher: {
+                '@type': 'Organization',
+                name: 'Johnson White Cool Services Ltd.',
+                logo: { '@type': 'ImageObject', url: 'https://www.johnsonwhite.com.ng/img/johnsonwhitelogo.webp' }
+            }
+        });
+    }
+
     function openArticle(id) {
         const post = blogData[id];
         if (!post) return;
@@ -327,12 +384,32 @@ document.addEventListener('DOMContentLoaded', () => {
         const articleUrl = new URL(window.location.href);
         articleUrl.searchParams.set('post', id);
         window.history.replaceState({}, '', articleUrl);
-        updateArticleShareLinks(post.title, articleUrl.toString());
+        const canonicalUrl = new URL('https://www.johnsonwhite.com.ng/blog.html');
+        canonicalUrl.searchParams.set('post', id);
+        const description = post.content.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 155);
+        document.title = post.title + ' | Johnson White Cool Services';
+        setCanonical(canonicalUrl.toString());
+        setMeta('meta[name="description"]', description);
+        setMeta('meta[property="og:type"]', 'article');
+        setMeta('meta[property="og:url"]', canonicalUrl.toString());
+        setMeta('meta[property="og:title"]', post.title);
+        setMeta('meta[property="og:description"]', description);
+        setMeta('meta[property="og:image"]', post.image);
+        setMeta('meta[property="og:image:alt"]', post.imageAlt || post.title);
+        setMeta('meta[name="twitter:title"]', post.title);
+        setMeta('meta[name="twitter:description"]', description);
+        setMeta('meta[name="twitter:image"]', post.image);
+        setMeta('meta[name="twitter:image:alt"]', post.imageAlt || post.title);
+        setArticleSchema(post, canonicalUrl.toString(), description);
+        updateArticleShareLinks(post.title, canonicalUrl.toString());
 
         const hero = document.getElementById('articleHero');
         hero.style.backgroundImage = "url('" + post.image + "')";
         hero.style.backgroundSize = 'cover';
         hero.style.backgroundPosition = 'center';
+        const photoCredit = document.getElementById('articlePhotoCredit');
+        photoCredit.href = post.imageSource;
+        photoCredit.textContent = 'Photo by ' + post.imageCredit + ' on Unsplash';
         document.getElementById('articleHeroIcon').innerHTML = '<i class="' + post.icon + '"></i>';
         document.getElementById('articleTag').textContent = post.tag;
         document.getElementById('articleTitle').textContent = post.title;
@@ -342,6 +419,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         blogGrid.style.display = 'none';
         document.querySelector('.blog-page-filters').style.display = 'none';
+        blogHero.style.display = 'none';
         blogArticle.style.display = 'block';
         window.scrollTo({ top: blogArticle.offsetTop - 100, behavior: 'smooth' });
         document.body.style.overflow = '';
@@ -351,14 +429,29 @@ document.addEventListener('DOMContentLoaded', () => {
         blogArticle.style.display = 'none';
         blogGrid.style.display = '';
         document.querySelector('.blog-page-filters').style.display = '';
+        blogHero.style.display = '';
         const currentUrl = new URL(window.location.href);
         currentUrl.searchParams.delete('post');
         window.history.replaceState({}, '', currentUrl);
+        document.title = 'AC Tips & Company News | Johnson White Cool Services';
+        setCanonical('https://www.johnsonwhite.com.ng/blog.html');
+        setMeta('meta[name="description"]', 'Practical air conditioning advice, energy-saving tips and company updates from Johnson White Cool Services in Abuja, Nigeria.');
+        setMeta('meta[property="og:type"]', 'website');
+        setMeta('meta[property="og:url"]', 'https://www.johnsonwhite.com.ng/blog.html');
+        setMeta('meta[property="og:title"]', 'AC Tips & Company News | Johnson White Cool Services');
+        setMeta('meta[property="og:description"]', 'Practical air conditioning advice, energy-saving tips and company updates from Johnson White Cool Services in Abuja, Nigeria.');
+        setMeta('meta[property="og:image"]', 'https://images.unsplash.com/photo-1700456755146-cc5d14755bc6?auto=format&fit=crop&w=1200&q=85');
+        setMeta('meta[name="twitter:title"]', 'AC Tips & Company News | Johnson White Cool Services');
+        setMeta('meta[name="twitter:description"]', 'AC advice, energy-saving tips and company updates from Abuja, Nigeria.');
+        setMeta('meta[name="twitter:image"]', 'https://images.unsplash.com/photo-1700456755146-cc5d14755bc6?auto=format&fit=crop&w=1200&q=85');
+        const articleSchema = document.getElementById('blogPostingSchema');
+        if (articleSchema) articleSchema.remove();
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
     const sharedPostId = new URLSearchParams(window.location.search).get('post');
     if (sharedPostId) openArticle(sharedPostId);
+    else setCanonical('https://www.johnsonwhite.com.ng/blog.html');
 });
 </script>
 </body>

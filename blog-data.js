@@ -3,10 +3,14 @@ const blogData = {
         tag: 'News',
         title: 'Beat the Heat, Not Your Bills: Smart AC Use in Nigeria',
         date: 'Jul 14, 2025',
+        isoDate: '2025-07-14',
         readTime: '5 min read',
         icon: 'fas fa-newspaper',
         gradient: 'linear-gradient(135deg, #0096d2, #00aeee, #1e1e78)',
-        image: 'img/blog/blog-1.jpg',
+        image: 'https://images.unsplash.com/photo-1700456755146-cc5d14755bc6?auto=format&fit=crop&w=1600&q=85',
+        imageAlt: 'Air conditioner in a bright living room beside a large window',
+        imageCredit: 'Lokesh B. Masania',
+        imageSource: 'https://unsplash.com/photos/a-living-room-with-a-window-and-a-air-conditioner-um88pMMepCY',
         content: `
             <h3>Why AC Efficiency Matters in Nigeria</h3>
             <p>Nigeria's tropical climate means temperatures regularly exceed 35°C, making air conditioning not just a luxury but a necessity for many homes and businesses. However, with electricity costs rising and power supply unstable, finding ways to use your AC efficiently has never been more important.</p>
@@ -44,10 +48,14 @@ const blogData = {
         tag: 'Company',
         title: 'Johnson White: Our Promise of Customer Satisfaction',
         date: 'Jul 14, 2025',
+        isoDate: '2025-07-14',
         readTime: '4 min read',
         icon: 'fas fa-handshake',
         gradient: 'linear-gradient(135deg, #1e1e78, #3333a0, #00aeee)',
-        image: 'img/blog/blog-2.jpg',
+        image: 'https://images.unsplash.com/photo-1792799881226-e841c0f9c125?auto=format&fit=crop&w=1600&q=85',
+        imageAlt: 'Technician connecting a service hose to an outdoor air conditioning unit',
+        imageCredit: 'Joel Muniz',
+        imageSource: 'https://unsplash.com/photos/technician-servicing-outdoor-air-conditioning-unit-8RbiLgfqoqQ',
         content: `
             <h3>Our Commitment to Excellence</h3>
             <p>At Johnson White Cool Services Ltd., customer satisfaction isn't just a slogan — it's the foundation of everything we do. Since our founding, we've been dedicated to providing air conditioning and ventilation services that exceed expectations.</p>
@@ -74,10 +82,14 @@ const blogData = {
         tag: 'AC Tips',
         title: 'Benefits of Home Air Conditioning: Your Guide to Comfort',
         date: 'Aug 22, 2024',
+        isoDate: '2024-08-22',
         readTime: '6 min read',
         icon: 'fas fa-heartbeat',
         gradient: 'linear-gradient(135deg, #00aeee, #0096d2, #06b6d4)',
-        image: 'img/blog/blog-3.jpg',
+        image: 'https://images.unsplash.com/photo-1789353527502-929a999695ac?auto=format&fit=crop&w=1600&q=85',
+        imageAlt: 'Cool, bright apartment living room with an air conditioner and balcony',
+        imageCredit: 'Josh Lemmon',
+        imageSource: 'https://unsplash.com/photos/empty-room-with-grey-walls-O-Jk2ke84oo',
         content: `
             <h3>More Than Just Cooling</h3>
             <p>While most people think of air conditioning simply as a way to cool down, the benefits of a well-installed AC system go far beyond temperature control. From improved health to increased productivity, home air conditioning offers numerous advantages.</p>

@@ -6,12 +6,22 @@
     <meta name="description" content="Gallery of completed AC installation, repair, and ventilation projects by Johnson White Cool Services Ltd. in Nigeria.">
     <meta name="theme-color" content="#00aeee">
     <meta name="robots" content="index, follow">
-    <title>Project Gallery | Johnson White Cool Services Ltd.</title>
+    <title>AC Installation Projects | Johnson White Cool Services</title>
 
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Project Gallery | Johnson White Cool Services Ltd.">
+    <meta property="og:url" content="https://www.johnsonwhite.com.ng/gallery.html">
+    <meta property="og:title" content="AC Installation Projects | Johnson White Cool Services">
     <meta property="og:description" content="See our completed AC installation, repair, and ventilation projects across Nigeria.">
-    <meta property="og:image" content="img/johnsonwhitelogo.webp">
+    <meta property="og:image" content="https://www.johnsonwhite.com.ng/img/gallery/project-18.jpeg">
+    <meta property="og:image:alt" content="Commercial air conditioning installation in Nigeria by Johnson White Cool Services">
+    <meta property="og:site_name" content="Johnson White Cool Services Ltd.">
+    <meta property="og:locale" content="en_NG">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AC Installation Projects | Johnson White Cool Services">
+    <meta name="twitter:description" content="Browse completed air conditioning installation and maintenance projects across Nigeria.">
+    <meta name="twitter:image" content="https://www.johnsonwhite.com.ng/img/gallery/project-18.jpeg">
+    <meta name="twitter:image:alt" content="Commercial air conditioning installation in Nigeria by Johnson White Cool Services">
+    <link rel="canonical" href="https://www.johnsonwhite.com.ng/gallery.html">
 
     <link rel="icon" type="image/x-icon" href="img/favicon.ico">
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png">
@@ -643,6 +653,11 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+    // Older Safari releases do not implement forEach on NodeList.
+    if (window.NodeList && !NodeList.prototype.forEach) {
+        NodeList.prototype.forEach = Array.prototype.forEach;
+    }
+
     // Header scroll
     const header = document.getElementById('header');
     const backToTop = document.getElementById('backToTop');
@@ -650,7 +665,13 @@ document.addEventListener('DOMContentLoaded', () => {
         header.classList.toggle('scrolled', window.scrollY > 50);
         backToTop.classList.toggle('visible', window.scrollY > 500);
     });
-    backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    backToTop.addEventListener('click', () => {
+        try {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (error) {
+            window.scrollTo(0, 0);
+        }
+    });
 
     // Mobile menu
     const hamburger = document.getElementById('hamburger');
@@ -678,7 +699,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.classList.add('active');
             const filter = btn.dataset.filter;
             items.forEach(item => {
-                if (filter === 'all' || item.dataset.category.includes(filter)) {
+                if (filter === 'all' || item.dataset.category.indexOf(filter) !== -1) {
                     item.classList.remove('hidden');
                 } else {
                     item.classList.add('hidden');
@@ -735,8 +756,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateLightbox() {
         const item = visibleItems[currentIndex];
-        const img = item.querySelector('img');
-        lightboxVisual.innerHTML = '<img src="' + item.dataset.image + '" alt="' + item.dataset.title + '">';
+        const thumbnail = item.querySelector('img');
+        const fullImage = document.createElement('img');
+        fullImage.src = item.dataset.image;
+        fullImage.alt = thumbnail.alt;
+        fullImage.decoding = 'async';
+        if (lightboxVisual.replaceChildren) {
+            lightboxVisual.replaceChildren(fullImage);
+        } else {
+            while (lightboxVisual.firstChild) {
+                lightboxVisual.removeChild(lightboxVisual.firstChild);
+            }
+            lightboxVisual.appendChild(fullImage);
+        }
         lightboxTag.textContent = item.dataset.category.split(' ')[0];
         lightboxTitle.textContent = item.dataset.title;
         lightboxDesc.textContent = item.dataset.desc;
@@ -756,7 +788,10 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('.gallery-page-zoom').forEach((btn, i) => {
         btn.addEventListener('click', (e) => {
             e.stopPropagation();
-            const item = btn.closest('.gallery-page-item');
+            let item = btn.parentElement;
+            while (item && !item.classList.contains('gallery-page-item')) {
+                item = item.parentElement;
+            }
             const allVisible = getVisibleItems();
             openLightbox(allVisible.indexOf(item));
         });
@@ -773,6 +808,20 @@ document.addEventListener('DOMContentLoaded', () => {
     lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
     document.getElementById('lightboxNext').addEventListener('click', nextSlide);
     document.getElementById('lightboxPrev').addEventListener('click', prevSlide);
+
+    let touchStartX = null;
+    lightboxVisual.addEventListener('touchstart', event => {
+        touchStartX = event.changedTouches[0].clientX;
+    }, { passive: true });
+    lightboxVisual.addEventListener('touchend', event => {
+        if (touchStartX === null) return;
+        const swipeDistance = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(swipeDistance) > 55) {
+            swipeDistance < 0 ? nextSlide() : prevSlide();
+        }
+        touchStartX = null;
+    }, { passive: true });
+
     document.addEventListener('keydown', e => {
         if (!lightbox.classList.contains('active')) return;
         if (e.key === 'Escape') closeLightbox();

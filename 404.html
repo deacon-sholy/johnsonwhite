@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="robots" content="noindex, nofollow">
     <title>Page Not Found | Johnson White Cool Services Ltd.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +14,7 @@
     <style>
         .error-page {
             min-height: 100vh;
+            min-height: 100svh;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -23,6 +25,7 @@
         .error-content { max-width: 500px; }
         .error-code {
             font-family: var(--font-display);
+            font-size: 6rem;
             font-size: clamp(6rem, 15vw, 10rem);
             font-weight: 900;
             background: var(--gradient-1);
@@ -87,6 +90,12 @@
         .error-back:hover {
             background: rgba(255,255,255,0.2);
             transform: translateY(-3px);
+        }
+        @media (max-width: 480px) {
+            .error-code { font-size: 5.5rem; }
+            .error-content h1 { font-size: 1.5rem; }
+            .error-links { flex-direction: column; align-items: stretch; }
+            .error-home, .error-back { justify-content: center; padding: 14px 20px; }
         }
     </style>
 </head>
